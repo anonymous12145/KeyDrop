@@ -1,5 +1,6 @@
+.vscode/
 .env
 .venv/
 .env.example/
 __pycache__/
-.vscode/
+
