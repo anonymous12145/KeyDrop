@@ -4,7 +4,8 @@ from fastapi import FastAPI
 
 from app.db import Base, engine
 from app.models import sharing, user  # noqa: F401  (import so tables are registered)
-from app.routers import auth
+from app.routers import auth, grants, history, vault
+
 
 
 @asynccontextmanager
@@ -14,9 +15,11 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="KeyDrop", lifespan=lifespan)
-
 app.include_router(auth.router, prefix="/api/v1")
-
+app.include_router(auth.router, prefix="/api/v1")
+app.include_router(vault.router, prefix="/api/v1")
+app.include_router(grants.router, prefix="/api/v1")
+app.include_router(history.router, prefix="/api/v1")
 
 @app.get("/")
 def root():
