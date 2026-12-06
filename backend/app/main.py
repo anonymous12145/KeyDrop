@@ -7,6 +7,7 @@ from app.models import sharing, user  # noqa: F401  (import so tables are regist
 from app.routers import auth
 from app.routers import auth, system
 from app.routers import admin, auth, system
+from app.errors import register_error_handlers
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -15,6 +16,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="KeyDrop", lifespan=lifespan)
+app = FastAPI(title="KeyDrop", lifespan=lifespan)
+register_error_handlers(app)
 
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(auth.router, prefix="/api/v1")
