@@ -121,7 +121,7 @@ CREATE DATABASE keydrop OWNER keydrop;
 
 ### 3. Backend Installation & Environment
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/anonymous12145/KeyDrop
 cd KeyDrop
 
 # Create and activate a Python 3.12 virtual environment
